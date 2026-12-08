@@ -1,0 +1,23 @@
+spring:
+  application.name: gym-tracker-api
+  jackson:
+    deserialization:
+      fail-on-null-for-primitives: false
+  datasource:
+    url: ${DATABASE_URL:jdbc:h2:file:./data/gym;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH}
+    username: ${DATABASE_USERNAME:sa}
+    password: ${DATABASE_PASSWORD:}
+    hikari:
+      maximum-pool-size: 3
+  jpa:
+    open-in-view: false
+    hibernate.ddl-auto: validate
+  flyway:
+    enabled: true
+server:
+  port: ${PORT:8080}
+  compression.enabled: true
+app:
+  username: ${APP_USERNAME:bernardo}
+  password: ${APP_PASSWORD:change-me}
+  allowed-origins: ${ALLOWED_ORIGINS:http://localhost:4200}
