@@ -47,7 +47,7 @@ At 3 sessions/week a full rotation takes ~9 days; at 4/week it takes a week. The
 
 Finish each session with **15–25 min of cardio** (incline walk, bike, elliptical) at a pace where you can still talk.
 
-Weekly hard sets at ~3.5 sessions/week: chest ~10, back ~13, side/rear delts ~11, biceps ~7, triceps ~9 (plus pressing), quads ~9, hamstrings ~9, calves ~5. Upper body gets clearly more work than lower body, matching the goal.
+Direct hard sets per week at ~3.5 sessions/week: back ~10, side/rear delts ~8 (plus 3 of shoulder press), chest ~7, biceps ~7, triceps ~7 (both also get indirect work from rows and presses), quads ~7, hamstrings ~7, calves ~5. Upper body gets clearly more work than lower body, matching the goal.
 
 ## Why this split
 
@@ -55,7 +55,7 @@ Weekly hard sets at ~3.5 sessions/week: chest ~10, back ~13, side/rear delts ~11
 - **Rotation, not weekdays.** You asked for something agnostic to training days. A fixed sequence means missing a day never breaks the plan: you just do the next workout.
 - **Upper-body emphasis.** Arms and shoulders also appear on lower days, so they're hit 3–4 times per rotation without making upper days longer.
 - **Machines and cables.** They're stable, easy to load in small steps, and let you push close to failure safely without a spotter, which is what drives growth. Strength gains are specific to the movement, so you'll be strongest on these exact machines, which is fine for your goals.
-- **Volume in the sweet spot.** Hypertrophy keeps improving with weekly sets up to roughly 10–20 per muscle (Schoenfeld et al., 2017; Pelland et al., 2024). Starting around 8–13 leaves room to add sets when progress slows instead of changing the program.
+- **Volume in the sweet spot.** Hypertrophy keeps improving with weekly sets up to roughly 10–20 per muscle (Schoenfeld et al., 2017; Pelland et al., 2024). Starting around 7–10 direct sets leaves room to add sets when progress slows instead of changing the program.
 - **Fits 60–90 min.** Upper days are ~21 sets, lower days ~15 sets, plus warm-ups and cardio.
 
 ## How to progress (the app does the arithmetic)

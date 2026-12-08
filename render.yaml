@@ -3,6 +3,7 @@ services:
     name: gym-tracker-api
     runtime: docker
     plan: free
+    region: ohio
     rootDir: backend
     dockerfilePath: ./Dockerfile
     healthCheckPath: /api/health
