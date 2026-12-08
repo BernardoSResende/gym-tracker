@@ -5,6 +5,7 @@ import { Router } from '@angular/router';
 import { Api } from '../core/api';
 import { Cardio, Exercise, Suggestion, Template } from '../core/models';
 import { DRAFT_KEY, errorText, kg, today } from '../core/util';
+import { ExerciseGuide } from './exercise-guide';
 
 
 
@@ -20,7 +21,7 @@ interface Draft {
 
 @Component({
   selector: 'app-workout',
-  imports: [FormsModule, DecimalPipe],
+  imports: [FormsModule, DecimalPipe, ExerciseGuide],
   template: `
     @if (error()) { <p class="error">{{ error() }}</p> }
     @if (draft(); as d) {
@@ -38,6 +39,8 @@ interface Draft {
             <h3>{{ ex.name }}</h3>
             <small class="muted">{{ ex.repMin }}–{{ ex.repMax }} reps · {{ ex.targetRir }} RIR · rest {{ ex.restSeconds / 60 | number: '1.0-1' }}′</small>
           </div>
+          <button class="ghost howto" (click)="toggleGuide(ex.exerciseId)">{{ openGuides().has(ex.exerciseId) ? 'Hide how-to ▲' : 'How to do it ▼' }}</button>
+          @if (openGuides().has(ex.exerciseId)) { <div class="guide"><app-exercise-guide [name]="ex.name" /></div> }
           @if (ex.suggestion) {
             <p class="hint" [class]="ex.suggestion.action.toLowerCase()">{{ ex.suggestion.reason }}</p>
           }
@@ -116,6 +119,8 @@ interface Draft {
   `,
   styles: `
     .hint { margin: .25rem 0; font-size: .85rem; }
+    .howto { font-size: .8rem; padding: .3rem .6rem; margin: .25rem 0; }
+    .guide { border-left: 2px solid var(--line); padding-left: .6rem; margin: .4rem 0; }
     .hint.increase { color: var(--good); } .hint.deload { color: var(--warn); }
     .sets { width: 100%; border-collapse: collapse; margin: .5rem 0; }
     .sets th { font-size: .75rem; color: var(--muted); font-weight: 500; }
@@ -144,6 +149,11 @@ export class WorkoutPage implements OnInit, OnDestroy {
   restLabel = computed(() => `${Math.floor(this.rest() / 60)}:${String(this.rest() % 60).padStart(2, '0')}`);
   doneCount = signal(0);
   extraId: number | null = null;
+  openGuides = signal(new Set<number>());
+
+  toggleGuide(id: number) {
+    this.openGuides.update(s => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n; });
+  }
   private timer?: ReturnType<typeof setInterval>;
 
   async ngOnInit() {

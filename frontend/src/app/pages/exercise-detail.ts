@@ -5,15 +5,17 @@ import { Api } from '../core/api';
 import { Exercise, HistoryPoint } from '../core/models';
 import { errorText, fmtDate, pct } from '../core/util';
 import { LineChart, Point } from './line-chart';
+import { ExerciseGuide } from './exercise-guide';
 
 @Component({
   selector: 'app-exercise-detail',
-  imports: [LineChart, DecimalPipe, RouterLink],
+  imports: [LineChart, DecimalPipe, RouterLink, ExerciseGuide],
   template: `
     @if (error()) { <p class="error">{{ error() }}</p> }
     @if (ex(); as e) {
       <h1>{{ e.name }}</h1>
-      @if (e.notes) { <p class="muted">{{ e.notes }}</p> }
+      <section class="card"><h3>How to do it</h3><app-exercise-guide [name]="e.name" />
+        @if (e.notes) { <p class="muted">Your note: {{ e.notes }}</p> }</section>
       @if (hist().length) {
         <div class="grid2">
           <div class="card stat"><b>{{ best() | number: '1.0-1' }}</b><small>best est. 1RM (kg)</small></div>

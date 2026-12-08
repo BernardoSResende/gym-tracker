@@ -59,3 +59,6 @@ The app pings the API as soon as it opens, so it is usually awake by the time yo
 ## Backups
 Neon's free plan keeps a short restore window. For a personal copy, run once in a while:
 `pg_dump "postgresql://...neon.tech/neondb?sslmode=require" > gym-backup.sql`
+
+## Credits
+Exercise illustrations: [Everkinetic](https://github.com/everkinetic/data) (Greg Priday), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), resized and converted to WebP. See `frontend/public/exercises/LICENSE.md`.

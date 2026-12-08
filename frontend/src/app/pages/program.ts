@@ -1,5 +1,5 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { Api } from '../core/api';
 import { Auth } from '../core/auth';
 import { Program } from '../core/models';
@@ -7,6 +7,7 @@ import { errorText } from '../core/util';
 
 @Component({
   selector: 'app-program',
+  imports: [RouterLink],
   template: `
     <h1>Program</h1>
     @if (error()) { <p class="error">{{ error() }}</p> }
@@ -20,7 +21,7 @@ import { errorText } from '../core/util';
               <thead><tr><th>Exercise</th><th>Sets × reps</th><th>RIR</th><th>Rest</th></tr></thead>
               <tbody>
                 @for (e of t.exercises; track e.id) {
-                  <tr><td>{{ e.exercise.name }}</td><td>{{ e.sets }} × {{ e.repMin }}–{{ e.repMax }}</td><td>{{ e.targetRir }}</td><td>{{ e.restSeconds / 60 }}′</td></tr>
+                  <tr><td><a class="link" [routerLink]="['/exercises', e.exercise.id]">{{ e.exercise.name }} ›</a></td><td>{{ e.sets }} × {{ e.repMin }}–{{ e.repMax }}</td><td>{{ e.targetRir }}</td><td>{{ e.restSeconds / 60 }}′</td></tr>
                 }
               </tbody>
             </table>
@@ -43,7 +44,7 @@ import { errorText } from '../core/util';
     </section>
     <button class="ghost danger" (click)="logout()">Sign out</button>
   `,
-  styles: `.rules li { margin: .5rem 0; } .rules ol { padding-left: 1.1rem; }`,
+  styles: `.link { color: var(--accent); } .rules li { margin: .5rem 0; } .rules ol { padding-left: 1.1rem; }`,
 })
 export class ProgramPage implements OnInit {
   private api = inject(Api);
